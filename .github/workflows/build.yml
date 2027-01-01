@@ -25,13 +25,16 @@ jobs:
         with:
           gradle-version: '8.12'
 
+      - name: Rozpakuj projekt
+        run: unzip -q WihuraMod-1.21.4-Fabric-source.zip -d .
+
       - name: Zbuduj moda
-        run: gradle build --no-daemon --stacktrace
+        run: gradle -p WihuraMod build --no-daemon --stacktrace
 
       - name: Udostępnij plik JAR
         uses: actions/upload-artifact@v4
         with:
           name: WihuraMod-1.21.4-Fabric
-          path: build/libs/*.jar
+          path: WihuraMod/build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
