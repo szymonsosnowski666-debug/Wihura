@@ -22,19 +22,20 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12'
-      - name: Rozpakuj projekt
+      - name: Rozpakuj projekt i zastosuj poprawki
         run: |
           unzip -q WihuraMod-1.21.4-Fabric-source.zip -d .
           cp fixsrc/WihuraMod.java WihuraMod/src/main/java/pl/wihura/WihuraMod.java
           cp fixsrc/MenuScreen.java WihuraMod/src/main/java/pl/wihura/MenuScreen.java
-          cp fixsrc/pl_pl.json WihuraMod/src/main/resources/assets/wihura/lang/pl_pl.json
-          cp fixsrc/en_us.json WihuraMod/src/main/resources/assets/wihura/lang/en_us.json
+          cp fixsrc/wihura.accesswidener WihuraMod/src/main/resources/wihura.accesswidener
+          cp fixsrc/fabric.mod.json WihuraMod/src/main/resources/fabric.mod.json
+          cp fixsrc/build.gradle WihuraMod/build.gradle
       - name: Zbuduj moda
         run: gradle -p WihuraMod build --no-daemon --stacktrace
       - name: Udostępnij plik JAR
         uses: actions/upload-artifact@v4
         with:
-          name: WihuraMod-1.21.4-Fabric-FIX
+          name: WihuraMod-1.21.4-FastPlace
           path: WihuraMod/build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
