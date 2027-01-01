@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "wihura",
+  "version": "1.0.1",
+  "name": "WihuraMod",
+  "description": "HUD pod PvP, visuale i FPS Boost. Menu: prawy Shift. Fast Place: przytrzymaj PPM.",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.wihura.WihuraMod"] },
+  "accessWidener": "wihura.accesswidener",
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.4", "java": ">=21", "fabric-api": "*" }
+}
