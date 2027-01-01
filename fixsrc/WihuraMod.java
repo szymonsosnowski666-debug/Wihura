@@ -8,10 +8,8 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.item.BlockItem;
-import net.minecraft.util.Hand;
-import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.item.BlockItem;
 import org.lwjgl.glfw.GLFW;
 
 public class WihuraMod implements ClientModInitializer {
@@ -50,25 +48,19 @@ public class WihuraMod implements ClientModInitializer {
         return KeyBindingHelper.registerKeyBinding(new KeyBinding(id, InputUtil.Type.KEYSYM, key, "key.categories.wihura"));
     }
 
-    // Powtarza standardową interakcję Minecrafta podczas trzymania PPM.
-    // Serwer nadal decyduje, czy i jak szybko zaakceptuje stawianie.
+    // Zeruje wyłącznie klientowy cooldown używania przedmiotu.
+    // Dzięki temu vanilla ponawia normalne stawianie bloku podczas trzymania PPM.
     private static void fastPlace(MinecraftClient mc) {
         if (!Feature.FAST_PLACE.on || mc.player == null || mc.world == null
                 || mc.interactionManager == null || mc.currentScreen != null
-                || !mc.options.useKey.isPressed() || mc.player.isUsingItem()) return;
-
-        Hand hand;
-        if (mc.player.getMainHandStack().getItem() instanceof BlockItem) {
-            hand = Hand.MAIN_HAND;
-        } else if (mc.player.getOffHandStack().getItem() instanceof BlockItem) {
-            hand = Hand.OFF_HAND;
-        } else {
+                || !mc.options.useKey.isPressed() || mc.player.isUsingItem()) {
             return;
         }
 
-        if (mc.crosshairTarget instanceof BlockHitResult hit) {
-            var result = mc.interactionManager.interactBlock(mc.player, hand, hit);
-            if (result.isAccepted()) mc.player.swingHand(hand);
+        boolean mainHandBlock = mc.player.getMainHandStack().getItem() instanceof BlockItem;
+        boolean offHandBlock = mc.player.getOffHandStack().getItem() instanceof BlockItem;
+        if (mainHandBlock || offHandBlock) {
+            mc.itemUseCooldown = 0;
         }
     }
 
